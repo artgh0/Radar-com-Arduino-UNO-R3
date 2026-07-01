@@ -1,6 +1,6 @@
 Este projeto consiste num sistema de radar automatizado utilizando um Arduino Nano/Uno, um servo motor MG90 para varredura de 15° a 165° e um sensor ultrassónico HC-SR04 para deteção de obstáculos. O sistema possui alertas sonoros e visuais baseados na proximidade de objetos.
 
----
+
 
 ## Sistema
 
@@ -9,7 +9,7 @@ O radar funciona em dois estados principais baseados numa distância limite de *
 * **Área Limpa (Sem obstáculos):** O LED Vermelho permanece aceso e o buzzer fica totalmente em silêncio.
 * **Obstáculo Detetado:** O LED Verde acende, o LED Vermelho apaga e o Buzzer dispara um sinal sonoro de 1000Hz para alertar a presença do objeto.
 
----
+
 
 ## Componentes Utilizados
 
@@ -23,7 +23,7 @@ O radar funciona em dois estados principais baseados numa distância limite de *
 * 1x Resistor de **120Ω** (Para o Buzzer)
 * 1x Protoboard e Jumpers
 
----
+
 
 ## Pinagem
 
@@ -43,7 +43,7 @@ O radar funciona em dois estados principais baseados numa distância limite de *
 * **LED Vermelho:** Pino Digital 6 ➡️ Resistor (330Ω ou 160Ω) ➡️ Perna Longa (Anodo) | Perna Curta (Catodo) ➡️ GND
 * **Buzzer:** Pino Digital 7 ➡️ Resistor (120Ω) ➡️ Perna Positiva (+) | Perna Negativa (-) ➡️ GND
 
----
+
 
 ## Código Fonte
 
