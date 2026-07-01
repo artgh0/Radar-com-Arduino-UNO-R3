@@ -4,19 +4,6 @@ Sistema de radar automatizado desenvolvido com Arduino, utilizando um servo moto
 
 
 
-##  Sumário
-
-- [Objetivo](#-objetivo)
-- [Funcionamento do Sistema](#-funcionamento-do-sistema)
-- [Componentes Utilizados](#️-componentes-utilizados)
-- [Esquema de Ligações](#-esquema-de-ligações-pinagem)
-- [Código Fonte](#-código-fonte)
-- [Testes e Resultados](#-testes-e-resultados)
-- [Possíveis Melhorias](#-possíveis-melhorias)
-- [Autor](#-autor)
-
-
-
 ##  Objetivo
 
 Projetar e implementar um sistema de detecção de obstáculos baseado em varredura angular, similar a um radar, capaz de identificar objetos dentro de uma distância limite pré-definida e sinalizar essa detecção ao usuário por meio de LEDs e um alerta sonoro.
@@ -73,7 +60,7 @@ O servo motor realiza uma varredura contínua de 15° a 165° e de volta, e a ca
 
 
 
-## 💻 Código Fonte
+##  Código Fonte
 
 O firmware utiliza a biblioteca `Servo.h` para controle angular e a função `pulseIn()` para calcular o tempo de eco do sensor ultrassônico, convertendo-o em distância.
 
