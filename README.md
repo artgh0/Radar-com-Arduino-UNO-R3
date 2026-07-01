@@ -1,53 +1,81 @@
-Este projeto consiste num sistema de radar automatizado utilizando um Arduino Nano/Uno, um servo motor MG90 para varredura de 15° a 165° e um sensor ultrassónico HC-SR04 para deteção de obstáculos. O sistema possui alertas sonoros e visuais baseados na proximidade de objetos.
+#  Radar Ultrassônico Automatizado com Arduino
+
+Sistema de radar automatizado desenvolvido com Arduino, utilizando um servo motor MG90 para realizar uma varredura angular de 15° a 165° e um sensor ultrassônico HC-SR04 para detecção de obstáculos em tempo real. O sistema conta com sinalização visual (LEDs) e sonora (buzzer) para indicar a presença ou ausência de objetos dentro do alcance definido.
 
 
 
-## Sistema
+##  Sumário
 
-O radar funciona em dois estados principais baseados numa distância limite de **30 cm**:
+- [Objetivo](#-objetivo)
+- [Funcionamento do Sistema](#-funcionamento-do-sistema)
+- [Componentes Utilizados](#️-componentes-utilizados)
+- [Esquema de Ligações](#-esquema-de-ligações-pinagem)
+- [Código Fonte](#-código-fonte)
+- [Testes e Resultados](#-testes-e-resultados)
+- [Possíveis Melhorias](#-possíveis-melhorias)
+- [Autor](#-autor)
 
-* **Área Limpa (Sem obstáculos):** O LED Vermelho permanece aceso e o buzzer fica totalmente em silêncio.
-* **Obstáculo Detetado:** O LED Verde acende, o LED Vermelho apaga e o Buzzer dispara um sinal sonoro de 1000Hz para alertar a presença do objeto.
 
 
+##  Objetivo
+
+Projetar e implementar um sistema de detecção de obstáculos baseado em varredura angular, similar a um radar, capaz de identificar objetos dentro de uma distância limite pré-definida e sinalizar essa detecção ao usuário por meio de LEDs e um alerta sonoro.
+
+
+
+## Funcionamento do Sistema
+
+O radar opera em dois estados principais, definidos por uma distância limite de **30 cm**:
+
+| Estado | LED Verde | LED Vermelho | Buzzer |
+|---|---|---|---|
+| **Área limpa** (sem obstáculos) | Apagado | Aceso | Silencioso |
+| **Obstáculo detectado** | Aceso | Apagado | Ativo (1000 Hz) |
+
+O servo motor realiza uma varredura contínua de 15° a 165° e de volta, e a cada passo angular o sensor HC-SR04 mede a distância até o objeto mais próximo naquela direção, atualizando os alertas em tempo real.
+
+---
 
 ## Componentes Utilizados
 
-* 1x Arduino (Uno, Nano ou Pro Mini)
-* 1x Sensor Ultrassónico HC-SR04
-* 1x Servo Motor MG90 (Engrenagens metálicas)
-* 1x LED Difuso Verde
-* 1x LED Difuso Vermelho
-* 1x Buzzer (Ativo ou Passivo)
-* 2x Resistores de **330Ω** ou **160Ω** (Para os LEDs)
-* 1x Resistor de **120Ω** (Para o Buzzer)
-* 1x Protoboard e Jumpers
+| Componente | Quantidade |
+|---|---|
+| Arduino (Uno, Nano ou Pro Mini) | 1 |
+| Sensor Ultrassônico HC-SR04 | 1 |
+| Servo Motor MG90 (engrenagens metálicas) | 1 |
+| LED Difuso Verde | 1 |
+| LED Difuso Vermelho | 1 |
+| Buzzer (ativo ou passivo) | 1 |
+| Resistor 330Ω ou 160Ω (LEDs) | 2 |
+| Resistor 120Ω (Buzzer) | 1 |
+| Protoboard e Jumpers | conforme necessário |
 
 
 
-## Pinagem
+##  Esquema de Ligações (Pinagem)
 
-### 1. Sensor Ultrassónico (HC-SR04)
-* **VCC** ➡️ Pino 5V do Arduino
-* **Trig** ➡️ Pino Digital 10 do Arduino
-* **Echo** ➡️ Pino Digital 11 do Arduino
-* **GND** ➡️ Pino GND do Arduino
+### 1. Sensor Ultrassônico (HC-SR04)
+- **VCC** → 5V do Arduino
+- **Trig** → Pino Digital 10
+- **Echo** → Pino Digital 11
+- **GND** → GND do Arduino
 
 ### 2. Servo Motor (MG90)
-* **Fio Vermelho (VCC)** ➡️ Pino 5V do Arduino *(Nota: Se ocorrerem resets no Arduino, utilizar fonte externa de 5V partilhando o GND)*
-* **Fio Marrom/Preto (GND)** ➡️ Pino GND do Arduino
-* **Fio Laranja/Amarelo (Sinal)** ➡️ Pino Digital 9 do Arduino
+- **Fio Vermelho (VCC)** → 5V do Arduino *(caso o Arduino sofra resets, utilizar fonte externa de 5V compartilhando o GND com o Arduino)*
+- **Fio Marrom/Preto (GND)** → GND do Arduino
+- **Fio Laranja/Amarelo (Sinal)** → Pino Digital 9
 
-### 3. Alertas Visual e Sonoro (LEDs e Buzzer)
-* **LED Verde:** Pino Digital 5 ➡️ Resistor (330Ω ou 160Ω) ➡️ Perna Longa (Anodo) | Perna Curta (Catodo) ➡️ GND
-* **LED Vermelho:** Pino Digital 6 ➡️ Resistor (330Ω ou 160Ω) ➡️ Perna Longa (Anodo) | Perna Curta (Catodo) ➡️ GND
-* **Buzzer:** Pino Digital 7 ➡️ Resistor (120Ω) ➡️ Perna Positiva (+) | Perna Negativa (-) ➡️ GND
+### 3. Alertas Visual e Sonoro
+- **LED Verde:** Pino Digital 5 → Resistor (330Ω ou 160Ω) → Anodo | Catodo → GND
+- **LED Vermelho:** Pino Digital 6 → Resistor (330Ω ou 160Ω) → Anodo | Catodo → GND
+- **Buzzer:** Pino Digital 7 → Resistor (120Ω) → Terminal (+) | Terminal (−) → GND
 
 
 
-## Código Fonte
 
-O código utiliza a biblioteca nativa `Servo.h` para o controlo do ângulo e a função `pulseIn()` para o cálculo preciso do tempo de resposta do sensor.
+## 💻 Código Fonte
+
+O firmware utiliza a biblioteca `Servo.h` para controle angular e a função `pulseIn()` para calcular o tempo de eco do sensor ultrassônico, convertendo-o em distância.
 
 ```cpp
 #include <Servo.h>
@@ -71,38 +99,38 @@ void setup() {
   pinMode(ledVerde, OUTPUT);
   pinMode(ledVermelho, OUTPUT);
   pinMode(pinoBuzzer, OUTPUT);
-  
+
   meuServo.attach(pinoServo);
   Serial.begin(9600);
 }
 
 void loop() {
-  // Varredura de 15 a 165 graus (Ida)
-  for (int angulo = 15; angulo <= 165; angulo++) {  
+  // Varredura de 15 a 165 graus (ida)
+  for (int angulo = 15; angulo <= 165; angulo++) {
     meuServo.write(angulo);
-    delay(30); 
-    
+    delay(30);
+
     int distancia = calcularDistancia();
     verificarObstaculo(distancia);
   }
-  
-  // Varredura de 165 a 15 graus (Volta)
-  for (int angulo = 165; angulo >= 15; angulo--) {  
+
+  // Varredura de 165 a 15 graus (volta)
+  for (int angulo = 165; angulo >= 15; angulo--) {
     meuServo.write(angulo);
     delay(30);
-    
+
     int distancia = calcularDistancia();
     verificarObstaculo(distancia);
   }
 }
 
 int calcularDistancia() {
-  digitalWrite(pinoTrig, LOW); 
+  digitalWrite(pinoTrig, LOW);
   delayMicroseconds(2);
-  digitalWrite(pinoTrig, HIGH); 
+  digitalWrite(pinoTrig, HIGH);
   delayMicroseconds(10);
   digitalWrite(pinoTrig, LOW);
-  
+
   long duracao = pulseIn(pinoEcho, HIGH);
   int distanciaCm = duracao * 0.034 / 2;
   return distanciaCm;
@@ -111,14 +139,24 @@ int calcularDistancia() {
 void verificarObstaculo(int distancia) {
   // SE DETECTAR ALGO dentro do limite
   if (distancia > 0 && distancia <= distanciaMaxima) {
-    digitalWrite(ledVerde, HIGH);     // Acende o VERDE (Detectou)
+    digitalWrite(ledVerde, HIGH);      // Acende o VERDE (detectou)
     digitalWrite(ledVermelho, LOW);    // Apaga o VERMELHO
-    tone(pinoBuzzer, 1000);            // Dispara o Buzzer (1000Hz)
-  } 
-  // SE NÃO DETECTAR NADA (Área limpa)
+    tone(pinoBuzzer, 1000);            // Dispara o buzzer (1000Hz)
+  }
+  // SE NÃO DETECTAR NADA (área limpa)
   else {
     digitalWrite(ledVerde, LOW);       // Apaga o VERDE
     digitalWrite(ledVermelho, HIGH);   // Acende o VERMELHO
-    noTone(pinoBuzzer);                // Desliga o Buzzer
+    noTone(pinoBuzzer);                // Desliga o buzzer
   }
 }
+```
+
+---
+
+
+
+
+## 👤 Autor
+
+Projeto desenvolvido por **[seu nome]** para a disciplina **SSC0180 — [nome da disciplina]**, ICMC-USP.
