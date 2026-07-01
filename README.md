@@ -152,3 +152,12 @@ void verificarObstaculo(int distancia) {
 }
 ```
 
+
+
+
+https://github.com/user-attachments/assets/759f1c13-629a-4e08-841d-fc8e4a82366c
+
+
+
+
+
