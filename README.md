@@ -152,11 +152,3 @@ void verificarObstaculo(int distancia) {
 }
 ```
 
----
-
-
-
-
-## 👤 Autor
-
-Projeto desenvolvido por **[seu nome]** para a disciplina **SSC0180 — [nome da disciplina]**, ICMC-USP.
