@@ -1,13 +1,4 @@
-#  Radar Ultrassônico Automatizado com Arduino
-
 Sistema de radar automatizado desenvolvido com Arduino, utilizando um servo motor MG90 para realizar uma varredura angular de 15° a 165° e um sensor ultrassônico HC-SR04 para detecção de obstáculos em tempo real. O sistema conta com sinalização visual (LEDs) e sonora (buzzer) para indicar a presença ou ausência de objetos dentro do alcance definido.
-
-
-
-##  Objetivo
-
-Projetar e implementar um sistema de detecção de obstáculos baseado em varredura angular, similar a um radar, capaz de identificar objetos dentro de uma distância limite pré-definida e sinalizar essa detecção ao usuário por meio de LEDs e um alerta sonoro.
-
 
 
 ## Funcionamento do Sistema
